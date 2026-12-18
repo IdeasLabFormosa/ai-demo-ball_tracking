@@ -1,5 +1,5 @@
 // Keep requested frame indices independent of asynchronous decoder events.
-export function createFrameSeeker(video, { getTimes, onRequest, onSettled }) {
+export function createFrameSeeker(video, { getTimes, onRequest, onSettled, getFrameCount=()=>getTimes().length }) {
   let pending = null, inFlight = null, presented = false, seekFinished = false, callback, presentationFallback;
   const waiters = new Set();
   function idle() {
@@ -30,8 +30,9 @@ export function createFrameSeeker(video, { getTimes, onRequest, onSettled }) {
     inFlight = target;
     presented = !video.requestVideoFrameCallback;
     seekFinished = false;
-    const start = times[target];
-    const interval = (times[target + 1] ?? (start + 1 / 30)) - start;
+    const source = Math.min(target, times.length - 1);
+    const start = times[source];
+    const interval = (times[source + 1] ?? (start + 1 / 30)) - start;
     const time = start + Math.min(interval / 2, 0.01);
     if (Math.abs(video.currentTime - time) < 0.000001) {
       presented = true; seekFinished = true; settle();
@@ -65,7 +66,7 @@ export function createFrameSeeker(video, { getTimes, onRequest, onSettled }) {
   });
   return {
     request(index) {
-      const target = Math.max(0, Math.min(getTimes().length - 1, index));
+      const target = Math.max(0, Math.min(getFrameCount() - 1, index));
       pending = target;
       onRequest(target);
       pump();

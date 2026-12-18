@@ -12,9 +12,24 @@ if(!Number.isInteger(port)||port<1||port>65535)throw new Error('Use --port=<1-65
 await prepare();
 await build();
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.mp4':'video/mp4','.jpg':'image/jpeg','.zip':'application/zip'};
+import {tagWriter} from './tags.mjs';
+const writeTag=tagWriter(root);
 const clients=new Set();
 const server=http.createServer(async(req,res)=>{
  try{
+  if(req.url==='/__dev/tags'){
+   res.setHeader('Cache-Control','no-store');
+   if(!['localhost:'+port,'127.0.0.1:'+port].includes(req.headers.host)){res.writeHead(403);res.end();return;}
+   if(req.method==='GET'){res.writeHead(200,{'Content-Type':'application/json'});res.end('{"writable":true}');return;}
+   if(req.method!=='POST'||req.headers.origin!=='http://'+req.headers.host||req.headers['content-type']!=='application/json'){res.writeHead(403);res.end();return;}
+   try{
+    let body='';req.setEncoding('utf8');
+    for await(const chunk of req){body+=chunk;if(body.length>8192)throw Error('Request too large');}
+    const tags=await writeTag(JSON.parse(body));
+    res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(tags));
+   }catch(error){console.error('Tag save failed:',error.message);res.writeHead(400);res.end();}
+   return;
+  }
   if(req.url==='/__dev/events'&&req.method==='GET'){res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache','Connection':'keep-alive'});res.write(': connected\n\n');clients.add(res);req.on('close',()=>clients.delete(res));return;}
   if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,{Allow:'GET, HEAD'});res.end();return;}
   let pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);if(pathname.endsWith('/'))pathname+='index.html';

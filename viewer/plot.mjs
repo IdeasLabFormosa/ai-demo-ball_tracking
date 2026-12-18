@@ -1,3 +1,4 @@
+import {extrapolationStart} from './timeline.mjs';
 import {roiPoints,detailColors} from './roi.mjs';
 const NS='http://www.w3.org/2000/svg';
 import {valid,brighter} from './geometry.mjs';
@@ -35,7 +36,7 @@ export function createPlot(svg,{tooltip,onSeek}){
    const root=node('g',{'clip-path':'url(#plot-clip)'}),focus=node('g',{'pointer-events':'none'}),details=node('g');svg.append(root);root.append(details,focus);state={signature,root,focus,details,groups:new Map()};
   }
   state.focus.replaceChildren();hover=null;
-  const series=[['raw',result.detection.slice(0,frame+1).map(r=>r.output_xy),0,'Raw output'],['fit',(result.fit||[]).slice(0,frame+1),0,'Fitting curve'],['extra',(result.extrapolation||[]).slice(0,Math.max(0,frame-(result.fit?.length||result.detection.length)+1)),result.fit?.length||result.detection.length,'Extrapolation']];
+  const series=[['raw',result.detection.slice(0,frame+1).map(r=>r.output_xy),0,'Raw output'],['fit',(result.fit||[]).slice(0,frame+1),0,'Fitting curve'],['extra',(result.extrapolation||[]).slice(0,Math.max(0,frame-extrapolationStart(result)+1)),extrapolationStart(result),'Extrapolation']];
   for(const [key,points,offset,label]of series){
    if(!layers[key])continue;
    const color=colors[key];let group=state.groups.get(key);

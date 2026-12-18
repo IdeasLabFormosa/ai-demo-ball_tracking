@@ -453,6 +453,74 @@
   ],
   "histories": [
     {
+      "name": "V2-trigger-fix",
+      "addedAt": 1797575804032,
+      "tags": {
+        "-2867598628620296634img_4349.MOV": "good",
+        "00.mp4": "good",
+        "01.MOV": "good",
+        "02.MOV": "good",
+        "03.MOV": "good",
+        "04.mov": "good",
+        "04_down_the_line.mp4": "good",
+        "05.MOV": "good",
+        "05E08669-6291-4710-A582-D0B8B8BCD12C.MOV": "good",
+        "06.MOV": "good",
+        "07.MOV": "good",
+        "08.mov": "good",
+        "09.mov": "good",
+        "0B61F977-DB44-411E-A9B3-C2595B57E990.MOV": "good",
+        "10.mov": "good",
+        "11.mov": "good",
+        "12.mov": "good",
+        "2504610282971708177img_4344.MOV": "good",
+        "3ddemo2.MP4": "good",
+        "4017096184487857811366c7402-4153-408c-94b5-24046f464cb2.MOV": "good",
+        "48dfe7c5be4377ce613023f7855ed9e3.MOV": "good",
+        "5551390960007468971videofile.MP4": "good",
+        "77D8E038-11D0-4829-B145-F9A4ECADDAD4 2.MOV": "good",
+        "IMG_1096.MOV": "good",
+        "IMG_4346.MOV": "good",
+        "IMG_4349.MOV": "good",
+        "down-the-line.MP4": "good",
+        "marchell_0.MP4": "good",
+        "marchell_1.MP4": "good",
+        "marchell_2.MP4": "good"
+      },
+      "results": {
+        "10": "data/results/V2-trigger-fix/results/10",
+        "11": "data/results/V2-trigger-fix/results/11",
+        "12": "data/results/V2-trigger-fix/results/12",
+        "-2867598628620296634img_4349": "data/results/V2-trigger-fix/results/-2867598628620296634img_4349",
+        "00": "data/results/V2-trigger-fix/results/00",
+        "01": "data/results/V2-trigger-fix/results/01",
+        "02": "data/results/V2-trigger-fix/results/02",
+        "03": "data/results/V2-trigger-fix/results/03",
+        "04": "data/results/V2-trigger-fix/results/04",
+        "04_down_the_line": "data/results/V2-trigger-fix/results/04_down_the_line",
+        "05": "data/results/V2-trigger-fix/results/05",
+        "05E08669-6291-4710-A582-D0B8B8BCD12C": "data/results/V2-trigger-fix/results/05E08669-6291-4710-A582-D0B8B8BCD12C",
+        "06": "data/results/V2-trigger-fix/results/06",
+        "07": "data/results/V2-trigger-fix/results/07",
+        "08": "data/results/V2-trigger-fix/results/08",
+        "09": "data/results/V2-trigger-fix/results/09",
+        "0B61F977-DB44-411E-A9B3-C2595B57E990": "data/results/V2-trigger-fix/results/0B61F977-DB44-411E-A9B3-C2595B57E990",
+        "2504610282971708177img_4344": "data/results/V2-trigger-fix/results/2504610282971708177img_4344",
+        "3ddemo2": "data/results/V2-trigger-fix/results/3ddemo2",
+        "4017096184487857811366c7402-4153-408c-94b5-24046f464cb2": "data/results/V2-trigger-fix/results/4017096184487857811366c7402-4153-408c-94b5-24046f464cb2",
+        "48dfe7c5be4377ce613023f7855ed9e3": "data/results/V2-trigger-fix/results/48dfe7c5be4377ce613023f7855ed9e3",
+        "5551390960007468971videofile": "data/results/V2-trigger-fix/results/5551390960007468971videofile",
+        "77D8E038-11D0-4829-B145-F9A4ECADDAD4 2": "data/results/V2-trigger-fix/results/77D8E038-11D0-4829-B145-F9A4ECADDAD4 2",
+        "IMG_1096": "data/results/V2-trigger-fix/results/IMG_1096",
+        "IMG_4346": "data/results/V2-trigger-fix/results/IMG_4346",
+        "IMG_4349": "data/results/V2-trigger-fix/results/IMG_4349",
+        "down-the-line": "data/results/V2-trigger-fix/results/down-the-line",
+        "marchell_0": "data/results/V2-trigger-fix/results/marchell_0",
+        "marchell_1": "data/results/V2-trigger-fix/results/marchell_1",
+        "marchell_2": "data/results/V2-trigger-fix/results/marchell_2"
+      }
+    },
+    {
       "name": "baseline",
       "addedAt": 1793441293811.5554,
       "tags": {
@@ -521,5 +589,5 @@
       }
     }
   ],
-  "revision": "7f3d8a6841f09dcfe9896d477911846fc8e9a9061d85154a85e7e2034dca69e8"
+  "revision": "b89084aa05d876c70a76f5177a657ff717f8d71363c7b4f4ac360b696fd50fbb"
 }

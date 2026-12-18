@@ -31,3 +31,23 @@ test('playback keys map landmarks, frame steps and video navigation without stea
  for(const flag of ['metaKey','ctrlKey','altKey','isComposing'])assert.equal(playbackCommand({key:'ArrowRight',[flag]:true}),null);
  assert.equal(playbackCommand({key:'g'}),null);
 });
+
+test('extended result timeline uses fit/detection offset and never truncates the source video',async()=>{
+ const {timelineFrameCount,extrapolationStart}=await import('../viewer/timeline.mjs');
+ const result={detection:Array(4),fit:Array(3),extrapolation:Array(8)};
+ assert.equal(extrapolationStart(result),3);assert.equal(timelineFrameCount({frames:5},result),11);
+ assert.equal(timelineFrameCount({frames:20},result),20);
+ assert.equal(timelineFrameCount({frames:5},{detection:Array(4),fit:[],extrapolation:Array(8)}),12);
+ assert.equal(timelineFrameCount({frames:5},null),5);
+});
+test('extended seeking holds the final source image while reporting logical extrapolation frames',async()=>{
+ const v=new FakeVideo(),shown=[],requested=[],times=[0,.04,.08];
+ const seeker=createFrameSeeker(v,{getTimes:()=>times,getFrameCount:()=>8,onRequest:n=>requested.push(n),onSettled:n=>shown.push(n)});
+ seeker.request(6);v.finishSeek();v.present(.08);await seeker.whenIdle();
+ assert.deepEqual(shown,[6]);assert.ok(v.currentTime<.12,'never seek outside source video');
+ const seekCount=v.requests.length;
+ seeker.request(99);await seeker.whenIdle();assert.deepEqual(shown,[6,7]);assert.equal(v.requests.length,seekCount,'tail frames reuse the final decoded image');
+ seeker.request(1);v.finishSeek();v.present(.04);await seeker.whenIdle();assert.deepEqual(shown,[6,7,1]);
+ seeker.request(5);seeker.request(0);v.finishSeek();v.present(.08);v.finishSeek();v.present(0);await seeker.whenIdle();
+ assert.deepEqual(shown,[6,7,1,5,0]);assert.deepEqual(requested,[6,7,1,5,0]);seeker.reset();
+});
